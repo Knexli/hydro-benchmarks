@@ -5,7 +5,7 @@ import random
 IMAGE = Path(__file__).with_name("photo.jpg").read_bytes()
 
 KNATIVE_HOST = (
-    "hy-service-loc1v1.default.127.0.0.1.sslip.io"
+    "hy-service-loc1v1.default.svc.cluster.local"
 )
 
 class ThumbnailUser(FastHttpUser):
