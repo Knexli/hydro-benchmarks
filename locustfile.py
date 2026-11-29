@@ -35,7 +35,7 @@ class ThumbnailUser(HttpUser):
 
     @task
     def create_thumbnail_small_payload(self):
-        random_number = random.randint(1, 100)
+        random_number = random.randint(1, 10000)
         with self.client.post(
             f"/thumbnail?query_no={random_number}",
             headers={
