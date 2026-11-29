@@ -11,7 +11,7 @@ KNATIVE_HOST = (
 class ThumbnailUser(HttpUser):
     # Each simulated user waits 0.1–0.3 seconds
     # between completed requests.
-    wait_time = between(0.2, 0.2)
+    wait_time = between(0.1, 0.1)
 
     # @task
     def create_thumbnail(self):
