@@ -39,7 +39,7 @@ class ThumbnailUser(HttpUser):
         with self.client.post(
             f"/thumbnail?query_no={random_number}",
             headers={
-                "Host": KNATIVE_HOST,
+                # "Host": KNATIVE_HOST,
                 "Content-Type": "application/octet-stream",
             },
             name="POST /thumbnail",
