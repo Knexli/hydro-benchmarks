@@ -1,5 +1,5 @@
 from pathlib import Path
-from locust import HttpUser, task, between
+from locust import FastHttpUser, task, between
 import random
 
 IMAGE = Path(__file__).with_name("photo.jpg").read_bytes()
@@ -8,7 +8,7 @@ KNATIVE_HOST = (
     "hy-service-loc1v1.default.svc.cluster.local"
 )
 
-class ThumbnailUser(HttpUser):
+class ThumbnailUser(FastHttpUser):
     # Each simulated user waits 0.1–0.3 seconds
     # between completed requests.
     wait_time = between(0.0, 0.0)
@@ -18,7 +18,7 @@ class ThumbnailUser(HttpUser):
         # if we want to test this part we should use HttpUser in the constructor of this class instead.
         with self.client.post(
             "/thumbnail?width=320&height=240",
-            data=IMAGE,
+            # data=IMAGE,
             headers={
                 "Host": KNATIVE_HOST,
                 "Content-Type": "application/octet-stream",
@@ -39,7 +39,7 @@ class ThumbnailUser(HttpUser):
         with self.client.post(
             f"/thumbnail?query_no={random_number}",
             headers={
-                # "Host": KNATIVE_HOST,
+                "Host": KNATIVE_HOST,
                 "Content-Type": "application/octet-stream",
             },
             name="POST /thumbnail",
