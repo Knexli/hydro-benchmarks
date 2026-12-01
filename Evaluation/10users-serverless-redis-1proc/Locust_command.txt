@@ -1,0 +1,11 @@
+locust -f locustfile.py     --host "http://$KOURIER_IP"     --processes 3     --headless     --
+users 10     --spawn-rate 0.25     --run-time 5m     --csv results/10users-serverless-redis-1proc     --csv-full-history     --html results/10users
+-5m-0p25ups.html
+
+
+
+
+
+
+
+NO CLIENT WAIT TIME

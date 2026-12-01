@@ -1,0 +1,7 @@
+locust -f locustfile.py     --host "http://$KOURIER_IP"     --processes 5     --headless     --users 50     --spawn-rate 1     --run-time 5m     --csv results/50users-serverless-scale-send-5m-1ups     --csv-full-history     --html results/50users-serverless-scale-send-5m-1ups.html
+
+
+
+NO CLIENT WAIT TIME
+
+Experiment information: allow both pods scaling 0-4. service waits 10ms, log waits 20ms. Our execution is limited because we do not have backpressure functionality, as concurrency targets is 5 but there cannot ever be 5 concurrent service tasks being blocked while sending to the log service.
