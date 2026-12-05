@@ -1,5 +1,5 @@
 from pathlib import Path
-from locust import HttpUser, task, between
+from locust import HttpUser, task, between, constant_pacing
 import random
 
 IMAGE = Path(__file__).with_name("photo.jpg").read_bytes()
@@ -11,7 +11,7 @@ KNATIVE_HOST = (
 class ThumbnailUser(HttpUser):
     # Each simulated user waits 0.1–0.3 seconds
     # between completed requests.
-    wait_time = between(0.0, 0.0)
+    wait_time = constant_pacing(0.1)
 
     # @task
     def create_thumbnail(self):
