@@ -1,0 +1,3 @@
+locust -f locustfile.py     --host "http://${NODE_IP}:30080"     --processes 8     --headless     --users 40     --spawn-rate 0.1     --run-time 7m     --csv results/2_vanilla-scan-1proc     --csv-full-history     --html results/2_vanilla-scan-1proc.html
+
+

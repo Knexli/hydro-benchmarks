@@ -11,13 +11,22 @@ from matplotlib.ticker import MaxNLocator, MultipleLocator
 SCRIPT_DIR = Path(__file__).resolve().parent
 EVALUATION_DIR = SCRIPT_DIR / "Evaluation"
 
+# VANILLA_CSV = (
+#     EVALUATION_DIR / "10users-vanilla-send-5m-0p25ups"
+#     / "10users-vanilla-send-5m-0p25ups_stats_history.csv"
+# )
+# SERVERLESS_CSV = (
+#     EVALUATION_DIR / "10users-serverless-send-5m-0p25ups"
+#     / "10users-serverless-send-5m-0p25ups_stats_history.csv"
+# )
+
 VANILLA_CSV = (
-    EVALUATION_DIR / "10users-vanilla-send-5m-0p25ups"
-    / "10users-vanilla-send-5m-0p25ups_stats_history.csv"
+    EVALUATION_DIR / "2_vanilla-send-1proc"
+    / "2_vanilla-send-1proc_stats_history.csv"
 )
 SERVERLESS_CSV = (
-    EVALUATION_DIR / "10users-serverless-send-5m-0p25ups"
-    / "10users-serverless-send-5m-0p25ups_stats_history.csv"
+    EVALUATION_DIR / "2_serverless-send-1proc"
+    / "2_serverless-send-1proc_stats_history.csv"
 )
 
 VANILLA_COLOR = "#2563EB"
@@ -82,7 +91,7 @@ def main():
     parser.add_argument("--vanilla", type=Path, default=VANILLA_CSV)
     parser.add_argument("--serverless", type=Path, default=SERVERLESS_CSV)
     parser.add_argument("--output", type=Path,
-                        default=SCRIPT_DIR / "send_comparison.png",
+                        default=SCRIPT_DIR / "send_comparison_2.png",
                         help="Output PNG path")
     parser.add_argument("--save-pdf", action="store_true",
                         help="Also save a vector PDF for the paper")
@@ -116,6 +125,9 @@ def main():
                     color=color, linewidth=linewidth, zorder=zorder)
         style_axis(ax, label)
 
+    ax_p95.set_ylim(0, 100)
+    ax_p95.set_yticks([0, 20, 40, 60, 80, 100])
+
     ax_rps.set_ylim(0, 3000)
     ax_rps.set_yticks([0, 1000, 2000, 3000])
 
@@ -124,13 +136,13 @@ def main():
     ax_users.step(vanilla["Elapsed"], vanilla["User Count"], where="post",
                   color=USER_COUNT_COLOR, linewidth=1.7)
     style_axis(ax_users, "User count")
-    ax_users.set_yticks([0, 5, 10])
+    ax_users.set_yticks([0, 10, 20, 30, 40])
     ax_users.set_ylim(0, max(10, vanilla["User Count"].max()) * 1.12)
 
     # Shared elapsed-time axis: do not interpolate or truncate either run.
     end_time = max(vanilla["Elapsed"].max(), serverless["Elapsed"].max())
-    ax_users.set_xlim(0, end_time)
-    ax_users.xaxis.set_major_locator(MultipleLocator(60))
+    ax_users.set_xlim(0, 400)
+    # ax_users.xaxis.set_major_locator(MultipleLocator(60))
     ax_users.set_xlabel("Elapsed time [s]")
 
     # A single legend serves both comparison panels.

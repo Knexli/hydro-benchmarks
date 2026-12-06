@@ -1,0 +1,5 @@
+locust -f locustfile.py     --host "http://$KOURIER_IP"     --processes 5     --headless     --users 40     --spawn-rate 0.1     --run-time 7m     --csv results/2_serverless-scan-1proc     --csv-full-history     --html results/2_serverless-scan-1proc.html
+
+
+
+pacing is 0.025s here (1600r/s max)
